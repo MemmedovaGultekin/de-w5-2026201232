@@ -1,4 +1,4 @@
-﻿import os, shutil, time
+import os, shutil, time
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
@@ -24,7 +24,7 @@ def bench(desc, fn):
 
 # 1. Hazırlıq
 spark.sparkContext.setJobDescription("addim 1 load & schema")
-trips_raw = spark.read.parquet(f"trips_{SID}/*.parquet")
+trips_raw = spark.read.parquet(f"trips_{SID}/month=*.parquet")
 zones = spark.read.option("header", True).option("inferSchema", True).csv(f"zones_{SID}.csv")
 
 row_count = trips_raw.count()
@@ -127,7 +127,7 @@ try:
     t0 = time.perf_counter()
     ddb_cnt = duckdb.sql(f"""
         SELECT z.district, CAST(t.pickup_ts AS DATE) AS day, COUNT(*) AS trips, SUM(t.fare) AS revenue, AVG(t.distance_km) AS avg_dist
-        FROM read_parquet('trips_{SID}/*.parquet') t
+        FROM read_parquet('trips_{SID}/month=*.parquet') t
         JOIN read_csv_auto('zones_{SID}.csv') z ON t.pickup_zone = z.zone_id
         WHERE t.fare > 0 AND t.distance_km > 0
         GROUP BY 1, 2
