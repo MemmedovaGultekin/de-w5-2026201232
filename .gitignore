@@ -1,0 +1,11 @@
+﻿trips_*/
+zones_*.csv
+spark-warehouse/
+derby.log
+metastore_db/
+output_lake/
+_tmp_bcast/
+_tmp_nobcast/
+__pycache__/
+*.pyc
+.venv/
