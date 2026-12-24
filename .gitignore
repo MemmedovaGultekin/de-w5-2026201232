@@ -9,3 +9,6 @@ _tmp_nobcast/
 __pycache__/
 *.pyc
 .venv/
+
+_tmp_bcast/
+_tmp_nobcast/
